@@ -234,7 +234,6 @@ const Techsuits = [
     img: "./img/EXPENSIVE.webp",
   },
 ];
-
 function inject(figure) {
   //finds the container div on page
   const container = document.querySelector(".container");
@@ -242,11 +241,11 @@ function inject(figure) {
   container.insertAdjacentHTML(
     "beforeend",
     `<div class= "card">
+    <img id= "image" src=${figure.img} alt=image of figure>
             <h2 class= "product-header"> ${figure.name}</h2>
             <button class="btn">Add to cart</button>
     </div>`,
   );
 }
-
 //for each acccess each item in list and executes a function
 Techsuits.forEach((techsuit) => inject(techsuit));
