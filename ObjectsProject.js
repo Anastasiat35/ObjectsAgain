@@ -181,7 +181,16 @@ const Techsuits = [
   },
   {
     name: "Powerskin Primo Midnight Chrome Limited Edition",
-    brand: "Speedo",
+    brand: "Arena",
+    gender: "Women",
+    color: "Purple",
+    back: "Open back",
+    price: 650.0,
+    img: "./img/TEHEHEE.webp",
+  },
+  {
+    name: "Powerskin Primo Midnight Chrome Limited Edition",
+    brand: "Arena",
     gender: "Women",
     color: "Purple",
     back: "Closed back",
@@ -242,10 +251,22 @@ function inject(figure) {
     "beforeend",
     `<div class= "card">
     <img id= "image" src=${figure.img} alt=image of figure>
+    
             <h2 class= "product-header"> ${figure.name}</h2>
+            <h6 class= "product-header"> ${figure.brand}</h6>
             <button class="btn">Add to cart</button>
     </div>`,
   );
 }
 //for each acccess each item in list and executes a function
 Techsuits.forEach((techsuit) => inject(techsuit));
+
+// function filterbyBrand(category){
+//   document.querySelectorAll(".cards").forEach((card))=>
+//   let cardBrand = card.getAttribute("data-category");{
+//   if(category === cardBrand, category === "all"){
+//     card.style.display="flex"
+//   }
+//   };
+// }
+// filterbyBrand("Arena")

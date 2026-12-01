@@ -41,11 +41,11 @@ body {
 }
 .btn {
   display: inline-block;
-  padding: 1rem 2.5rem;
+  padding: 0.9rem 2.3rem;
   font-size: 1.5rem;
   background-color: #000000;
   text-decoration: none;
-  border-radius: 5rem;
+  border-radius: 0.8rem;
   color: #61b5b8;
 }
 .card {
@@ -54,11 +54,11 @@ body {
   justify-content: space-around;
   background-color: #b0efff;
   color: #00413e;
-  width: 30rem;
+  width: 29rem;
   height: 51rem;
   /* margin is space between elements */
   margin: 2.5rem 5rem;
-  border-radius: 0.8rem;
+  border-radius: 2.5rem;
   align-items: center;
 }
 .card-title {
@@ -109,5 +109,5 @@ body {
 }
 #image {
   width: 90%;
-  background-
+  border-radius: 2rem;
 }
