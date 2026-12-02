@@ -30,7 +30,7 @@ body {
   padding: 2rem;
 }
 .Tech h1 {
-  font-size: 7rem;
+  font-size: 15rem;
   margin-bottom: 2rem;
   text-shadow: 0 2px 8px rgb(248, 248, 248);
 }
@@ -110,4 +110,8 @@ body {
 #image {
   width: 90%;
   border-radius: 2rem;
+}
+
+.figure.name {
+  font-size: 1.7rem;
 }
