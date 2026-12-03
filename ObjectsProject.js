@@ -254,7 +254,6 @@ function inject(figure) {
     
             <h2 class= "product-header"> ${figure.name}</h2>
             <h3 class= "product-header"> $${figure.price} ${figure.brand}</h3>
-            <h6 class= "product-header"> ${figure.brand}</h6>
             <button class="btn">Add to cart</button>
     </div>`,
   );
@@ -263,7 +262,7 @@ function inject(figure) {
 Techsuits.forEach((techsuit) => inject(techsuit));
 
 // function filterbyBrand(category){
-//   document.querySelectorAll(".cards").forEach((card))=>
+//   document.querySelectorAll(".cards").forEach((card)) =>
 //   let cardBrand = card.getAttribute("data-category");{
 //   if(category === cardBrand || category === "all"){
 //     card.style.display="flex"
@@ -272,6 +271,10 @@ Techsuits.forEach((techsuit) => inject(techsuit));
 // }
 // filterbyBrand("Arena")
 
-// const addbuttons = document.querySelector(".add");
-// addbuttons.forEach((button) =>
-// button.addEventListener("click", function (event))
+const addbuttons = document.querySelector(".add");
+addbuttons.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    let dataItem = event.target.closest(".product").getAttribute("data-item");
+    addToCart(figure[dataItem], dataItem);
+  }),
+);

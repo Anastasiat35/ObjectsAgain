@@ -20,7 +20,7 @@ body {
   text-align: center;
   height: 100vh;
   color: #ffffff;
-  background-image: linear-gradient(#0004059d, #57dcfdb2), url("speedo.webp");
+  background-image: url("speedo.webp"), linear-gradient(#0004059d, #57dcfdb2);
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -43,16 +43,16 @@ body {
   display: inline-block;
   padding: 0.9rem 2.3rem;
   font-size: 1.5rem;
-  background-color: #000000;
+  background-color: #00413e;
   text-decoration: none;
   border-radius: 0.8rem;
-  color: #61b5b8;
+  color: #b0fff2;
 }
 .card {
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-  background-color: #b0efff;
+  background-color: #b0fff2;
   color: #00413e;
   width: 29rem;
   height: 51rem;
@@ -88,7 +88,7 @@ body {
   transition: all 0.3s;
 }
 .card-btn:hover {
-  background-color: #030358;
+  background-color: #81fbff;
 }
 .box {
   height: 30rem;
@@ -112,6 +112,6 @@ body {
   border-radius: 2rem;
 }
 
-.figure.name {
+.figure. {
   font-size: 1.7rem;
 }
