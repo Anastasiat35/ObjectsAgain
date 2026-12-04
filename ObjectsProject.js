@@ -261,15 +261,18 @@ function inject(figure) {
 //for each acccess each item in list and executes a function
 Techsuits.forEach((techsuit) => inject(techsuit));
 
-// function filterbyBrand(category){
-//   document.querySelectorAll(".cards").forEach((card)) =>
-//   let cardBrand = card.getAttribute("data-category");{
-//   if(category === cardBrand || category === "all"){
-//     card.style.display="flex"
-//   }
-//   };
-// }
-// filterbyBrand("Arena")
+//filter at top of page- need all filter
+function filterbyBrand(category) {
+  document.querySelectorAll(".cards").forEach((tech) => {
+    let techBrand = tech.getAttribute("data-category");
+    if (category === techBrand || category === "all") {
+      tech.style.display = "";
+    } else {
+      tech.style.display = "none";
+    }
+  });
+}
+filterbyBrand("Arena");
 
 const addbuttons = document.querySelector(".add");
 addbuttons.forEach((button) =>
@@ -278,3 +281,16 @@ addbuttons.forEach((button) =>
     addToCart(figure[dataItem], dataItem);
   }),
 );
+
+// function addToCart(figure, id, index){
+// if (cart{id}){
+//   return;
+// }
+// cart[id]=figure;
+// cartTotal+=figure.price;
+// const cartItems= document.
+// }
+
+// function removeFromCart(){
+
+// }
