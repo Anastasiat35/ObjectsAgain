@@ -243,6 +243,7 @@ const Techsuits = [
     img: "./img/EXPENSIVE.webp",
   },
 ];
+
 function inject(figure) {
   //finds the container div on page
   const container = document.querySelector(".container");
@@ -262,19 +263,18 @@ function inject(figure) {
 Techsuits.forEach((techsuit) => inject(techsuit));
 
 //filter at top of page- need all filter
-function filterbyBrand(category) {
-  document.querySelectorAll(".cards").forEach((tech) => {
-    let techBrand = tech.getAttribute("data-category");
-    if (category === techBrand || category === "all") {
-      tech.style.display = "";
+function filterByBrand(dataBrandBtn) {
+  document.querySelectorAll(".product").forEach((product) => {
+    let dataBrandProduct = product.getAttribute("data-category");
+    if (dataBrandBtn === "all" || dataBrandBtn === dataBrandProduct) {
+      product.style.display = "";
     } else {
-      tech.style.display = "none";
+      product.style.display = "none";
     }
   });
 }
-filterbyBrand("Arena");
 
-const addbuttons = document.querySelector(".add");
+const addbuttons = document.querySelectorAll(".add");
 addbuttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     let dataItem = event.target.closest(".product").getAttribute("data-item");
@@ -282,15 +282,72 @@ addbuttons.forEach((button) =>
   }),
 );
 
-// function addToCart(figure, id, index){
-// if (cart{id}){
-//   return;
-// }
-// cart[id]=figure;
-// cartTotal+=figure.price;
-// const cartItems= document.
-// }
+const minusbuttons = document.querySelectorAll(".minus");
+minusbuttons.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    let dataItem = event.target.closest(".product").getAttribute("data-item");
+    removeFromCart(figure[dataItem], dataItem);
+  }),
+);
+function addToCart(figure, id, index) {
+  if (cart[id]) {
+    cart[id] = { ...figure, quantity: 1 };
+    return;
+  } else {
+    cart[id] = { ...figure, quantity: figure.quantity++ };
+  }
+  cartTotal += figure.price * figure.quantity;
+  const cartItems = document.getElementById("cart-item");
+  cartItems.insertAdjacentHTML(
+    "beforeend",
+    `<div id="cart-${id}" class="cart-item" data-item="${index}">
+      <h2 class="text">${figure.name}</h2>
+      <h2 class="text">Quantity: ${figure.quantity}</h2>
+      <h2 class="text">For each: $${figure.price.toFixed(2)}</h2>
+      <button class="btn add" class="cartbtn">+</button>
+      <button class="btn minus" class="cartbtn">-</button>
+    </div>`,
+  );
+  updateTotal();
+  updateCart();
+  document.querySelector(".pop").style.display = "block";
+}
 
-// function removeFromCart(){
+// REMOVE FROM CART FUNCTION
+function removeFromCart(figure, id) {
+  let entry = document.getElementById("cart-" + id);
+  if (entry) {
+    entry.remove();
+    delete cart[id];
+    cartTotal -= figure.price;
+    updateTotal();
+  }
+}
 
-// }
+const removecartbtn = document.querySelectorAll("#removecartbtn");
+removecartbtn.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    let dataItem = event.target.closest(".cart-item").getAttribute("data-item");
+    removeFromCart(figure[dataItem], dataItem);
+  }),
+);
+
+function updateTotal() {
+  let total = document.getElementById("total");
+  let totalPrice = document.getElementById("total-price");
+  totalPrice.remove();
+  total.insertAdjacentHTML(
+    "beforeend",
+    `<h1 id="total-price">Total $${cartTotal.toFixed(2)}</h1>`,
+  );
+}
+
+const categorybuttons = document.querySelectorAll(".catbtn");
+categorybuttons.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    let dataBrandBtn = event.target
+      .closest(".catbtn")
+      .getAttribute("data-category");
+    filterByCat(dataBrandBtn);
+  }),
+);
